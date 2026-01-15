@@ -2,8 +2,8 @@ name: Build and Release
 
 on:
   push:
-    tags:
-      - "v*.*.*"   # релиз создаётся при пуше тега, например v1.0.0
+    branches:
+      - main
 
 jobs:
   build:
@@ -60,6 +60,8 @@ jobs:
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ github.sha }}
+          name: Release ${{ github.sha }}
           files: |
             **/*.tar.gz
             **/*.zip
